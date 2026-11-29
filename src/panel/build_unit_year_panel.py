@@ -17,6 +17,12 @@ alone would push to the end of the gap. An episode first captured already resolv
 that capture, so it starts at its posting date, and its start is unknown if that posting date
 precedes the archive.
 
+End date. An episode ends on FDA's resolution date (Change Date on a Resolved row). Some Resolved
+rows leave it blank; those end at the first capture listing them as Resolved, the latest the
+shortage can have ended. FDA keeps resolved rows on its list for about six months, so ending them
+at the last capture listing them would stretch the shortage over that whole period. An episode
+never listed as Resolved, which only dropped off the list, ends at the last capture listing it.
+
 Discontinuations are not shortages. Episodes only ever listed as "To Be Discontinued" record a
 manufacturer exiting, which is a predictor of interest (research question 3), not the outcome.
 
@@ -96,9 +102,9 @@ def shortage_episode_intervals(episodes: pd.DataFrame, episode_units: pd.DataFra
     start_source = start_source.where(~resolved_before_listed, "posted")
     start_unknown |= resolved_before_listed & ~(intervals["posted"] >= capture_dates[0])
 
-    # An episode with no resolution date was in shortage at least until the last capture listing
-    # it.
-    end = intervals["resolved_date"].fillna(intervals["last_seen"])
+    end = (intervals["resolved_date"]
+           .fillna(intervals["first_listed_resolved"])
+           .fillna(intervals["last_seen"]))
     start = start.fillna(intervals["first_seen"])
     return pd.DataFrame({
         "unit_id": intervals["unit_id"],

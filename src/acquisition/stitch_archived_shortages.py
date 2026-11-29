@@ -54,7 +54,7 @@ VALID_STATUSES = {"current", "resolved", "to be discontinued"}
 OUTPUT_COLUMNS = [
     "generic", "company", "presentation", "posted", "resolved_date", "discontinued_date",
     "duration_days", "resolved", "left_censored", "category", "reason",
-    "first_seen", "last_seen", "first_listed_discontinued", "statuses",
+    "first_seen", "last_seen", "first_listed_resolved", "first_listed_discontinued", "statuses",
 ]
 
 EpisodeKey = tuple[str, str, str, datetime.date | None]
@@ -72,6 +72,7 @@ class Episode:
     last_seen: datetime.date
     resolved_date: datetime.date | None = None
     discontinued_date: datetime.date | None = None
+    first_listed_resolved: datetime.date | None = None
     first_listed_discontinued: datetime.date | None = None
     statuses: set[str] = field(default_factory=set)
 
@@ -101,6 +102,8 @@ class Episode:
             "reason": self.reason,
             "first_seen": self.first_seen.isoformat(),
             "last_seen": self.last_seen.isoformat(),
+            "first_listed_resolved":
+                self.first_listed_resolved.isoformat() if self.first_listed_resolved else None,
             "first_listed_discontinued":
                 self.first_listed_discontinued.isoformat()
                 if self.first_listed_discontinued else None,
@@ -177,6 +180,8 @@ def record_sighting(episodes: dict[EpisodeKey, Episode], row: dict[str, str],
         episode.reason = row.get("Reason for Shortage", "")
 
     if status.lower() == "resolved":
+        if episode.first_listed_resolved is None or seen_on < episode.first_listed_resolved:
+            episode.first_listed_resolved = seen_on
         # On a Resolved row, Change Date is the resolution date. If snapshots disagree, keep
         # the earliest.
         resolved_on = parse_fda_date(row.get("Change Date"))
