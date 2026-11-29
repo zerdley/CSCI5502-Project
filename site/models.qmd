@@ -21,7 +21,7 @@ other three [research questions](questions.qmd):
 | RQ4: Does it hold across drug types? | The same predictions scored within injectable and oral drugs, and transfer from one group to the other |
 
 **Data:** One row per drug (ingredient per route) per year, 2020–2025, restricted to drugs on the
-market and not already in shortage on January 1: about 11,500 at-risk drug-years with only 161
+market and not already in shortage on January 1: about 11,500 at-risk drug-years with only 162
 onsets (about 1.8%). Predicting that a running shortage continues is easy and useless, so those
 rows are excluded.
 
@@ -50,8 +50,8 @@ once a shortage exists (FDA's stated reason, days since posting) is banned as so
   2021, leaking the later base rate and the later meaning of shortage history.
 - **Nested tuning: ** Hyperparameters are chosen by the same rolling scheme inside the training
   years only. The 2021 fold has one training year, so it uses defaults fixed in advance.
-- **Pooled scoring:** The three test years are pooled into 5,700 drug-years with 103 onsets.
-  2024–2025 (14 onsets, after the rate of  new shortages collapsed) are a separate robustness check, not used
+- **Pooled scoring:** The three test years are pooled into 5,715 drug-years with 103 onsets.
+  2024–2025 (15 onsets, after the rate of  new shortages collapsed) are a separate robustness check, not used
   for model selection.
 - **Metrics:** PR-AUC compared with the 1.8% base rate is primary, because at this base rate
   ROC-AUC can look respectable while the top of the list is mostly false alarms. ROC-AUC, onsets
@@ -67,13 +67,13 @@ once a shortage exists (FDA's stated reason, days since posting) is banned as so
 
 | Model | PR-AUC (95% interval) | × base rate | ROC-AUC (95% interval) | PR-AUC vs logistic regression | Onsets in top 50 (of 103) |
 |---|---|---|---|---|---|
-| Prior shortage (baseline) | 0.024 (0.018–0.034) | 1.4 | 0.55 (0.52–0.59) | −0.017 (−0.033 to −0.008) | 5 |
-| Route rate (baseline) | 0.031 (0.023–0.040) | 1.7 | 0.66 (0.61–0.71) | −0.011 (−0.026 to −0.003) | 5 |
-| **Logistic regression** | **0.041 (0.031–0.060)** | **2.3** | **0.72 (0.67–0.76)** | — | 6 |
-| Random forest | 0.037 (0.028–0.053) | 2.1 | 0.70 (0.65–0.75) | −0.004 (−0.016 to +0.006) | 10 |
-| Gradient boosting | 0.032 (0.025–0.043) | 1.8 | 0.68 (0.63–0.73) | −0.009 (−0.022 to −0.001) | 7 |
+| Prior shortage (baseline) | 0.024 (0.017–0.033) | 1.3 | 0.55 (0.52–0.59) | −0.017 (−0.033 to −0.008) | 5 |
+| Route rate (baseline) | 0.031 (0.023–0.040) | 1.7 | 0.66 (0.60–0.71) | −0.010 (−0.024 to −0.002) | 5 |
+| **Logistic regression** | **0.041 (0.031–0.058)** | **2.3** | **0.72 (0.67–0.76)** | — | 6 |
+| Random forest | 0.037 (0.027–0.053) | 2.1 | 0.70 (0.65–0.75) | −0.004 (−0.015 to +0.006) | 10 |
+| Gradient boosting | 0.032 (0.023–0.044) | 1.8 | 0.68 (0.62–0.72) | −0.009 (−0.022 to −0.001) | 6 |
 
-: Pooled test years 2021–2023 (5,700 drug-years, 103 onsets, base rate 1.81%). A random 50-drug
+: Pooled test years 2021–2023 (5,715 drug-years, 103 onsets, base rate 1.80%). A random 50-drug
 watchlist would catch about 3 onsets over the three years. {#tbl-comparison}
 
 - Onsets are modestly predictable: Every candidate beats both baselines. Logistic regression
@@ -97,10 +97,10 @@ interval spanning 0.
 **Robustness checks.**
 
 - Calibration: In 2021–2023 probabilities are roughly right but a little high (2.3% predicted
-  vs 1.8% observed), and the Brier skill score is barely above 0 (0.007): the value is in the
-  ranking. After 2023 the ranking held (ROC-AUC 0.82 in 2024, on 11 onsets) but every model
-  predicted about 2% risk when the real rate fell to 0.56% (2024) and 0.15% (2025).
-- Injectable vs oral: Within each group ranking is weaker (ROC-AUC 0.61 for injectables, 0.66
+  vs 1.8% observed), and the Brier skill score is barely above 0 (0.006): the value is in the
+  ranking. After 2023 the ranking held (ROC-AUC 0.83 in 2024, on 12 onsets) but every model
+  predicted about 2% risk when the real rate fell to 0.62% (2024) and 0.15% (2025).
+- Injectable vs oral: Within each group ranking is weaker (ROC-AUC 0.60 for injectables, 0.66
   for oral drugs, intervals overlapping), and a model trained on one group ranks the other about
   as well as a model trained on it.
 
@@ -109,8 +109,8 @@ interval spanning 0.
 - **RQ1-** Shortage onset is predictable a year ahead, but only modestly, and mostly from route
   and drug age. A ranked watchlist concentrates risk; it does not pinpoint which drugs will go short.
 - **RQ2-.** Holding the other features fixed, injectables have about 3.4 times the odds of oral
-  drugs, each 10 years since first approval raises the odds about 43%, and a prior shortage about
-  65%. Market size and number of manufacturers show no clear effect once route and age are known.
+  drugs, each 10 years since first approval raises the odds about 43%. A prior shortage leans toward higher
+  risk (about 1.6 times the odds), but its interval includes no effect. Market size and number of manufacturers show no clear effect once route and age are known.
   These are associations: route and age mark a kind of market (old, low-margin sterile
   manufacturing), not causes.
 - **RQ3-** Year-level exits in NSDE add no predictive value. That is not evidence that exits
@@ -119,7 +119,7 @@ interval spanning 0.
 - **RQ4-** Predictability is similarly modest for injectable and oral drugs, and the pattern
   transfers between them.
 - **Misses and Failure Modes ** False alarms are the textbook shortage profile, old generic
-  injectables that usually don't go short in a given year (though 9.7% of them did in a later year,
+  injectables that usually don't go short in a given year (though 11.1% of them did in a later year,
   against 2.1% of other drugs). Missed onsets are newer, often brand-name oral drugs hit by acute
   shocks such as the ADHD stimulant demand surge or impurity recalls, which these supply-side
   features can't see.
