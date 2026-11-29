@@ -22,6 +22,11 @@ rows leave it blank; those end at the first capture listing them as Resolved, th
 shortage can have ended. FDA keeps resolved rows on its list for about six months, so ending them
 at the last capture listing them would stretch the shortage over that whole period. An episode
 never listed as Resolved, which only dropped off the list, ends at the last capture listing it.
+An episode only ever listed as Resolved, with no resolution date, shows the shortage had ended by
+its first capture, but not when. These are mostly FDA rewrites of rows already resolved. When
+another episode in the same spell carries FDA's resolution date, such episodes don't extend the
+spell past the other episodes' ends; otherwise the spell runs to their first capture, the latest
+the shortage can have ended.
 
 Discontinuations are not shortages. Episodes only ever listed as "To Be Discontinued" record a
 manufacturer exiting, which is a predictor of interest (research question 3), not the outcome.
@@ -112,6 +117,9 @@ def shortage_episode_intervals(episodes: pd.DataFrame, episode_units: pd.DataFra
         "end": end.where(end > start, start),
         "start_source": start_source,
         "start_unknown": start_unknown,
+        "has_fda_resolution_date": intervals["resolved_date"].notna(),
+        "only_listed_resolved_undated": ((intervals["statuses"] == "Resolved")
+                                         & intervals["resolved_date"].isna()),
     })
 
 
@@ -124,13 +132,21 @@ def merge_into_spells(intervals: pd.DataFrame, final_capture: pd.Timestamp,
         for interval in unit_intervals.itertuples():
             if spell is not None and interval.start <= spell["end"] + washout:
                 spell["end"] = max(spell["end"], interval.end)
+                spell["intervals"].append(interval)
             else:
                 if spell is not None:
                     spells.append(spell)
                 spell = {"unit_id": unit_id, "start": interval.start, "end": interval.end,
                          "start_source": interval.start_source,
-                         "start_unknown": interval.start_unknown}
+                         "start_unknown": interval.start_unknown, "intervals": [interval]}
         spells.append(spell)
+
+    for spell in spells:
+        members = spell.pop("intervals")
+        ends_from_other_rows = [member.end for member in members
+                                if not member.only_listed_resolved_undated]
+        if ends_from_other_rows and any(member.has_fda_resolution_date for member in members):
+            spell["end"] = max(ends_from_other_rows)
 
     spells = pd.DataFrame(spells)
     spells["still_active"] = spells["end"] == final_capture
