@@ -59,7 +59,7 @@ used or redistributed in this project.
 
 | Risk | Status after working with the data |
 |---|---|
-| FDA's live file is only a snapshot | Confirmed, and worked around. The archive reconstruction recovers 161 shortage onsets for 2020–2025, matching FDA's own counts of new drug shortages for the years FDA reports. |
+| FDA's live file is only a snapshot | Confirmed, and worked around. The archive reconstruction recovers 162 shortage onsets for 2020–2025, closely matching FDA's own counts of new drug shortages for the years FDA reports. |
 | Short shortages are under-represented | Confirmed. Captures are sparse in 2019 and 2021–2023, and two gaps exceed FDA's six-month purge window. Shortages that opened and closed inside a gap are missing. |
 | Target leakage | Confirmed and guarded against. A fixed list of excluded features, now including FDA's stated reason for a shortage, which is only known after a shortage starts. |
 | Shortage causes change over time | Can't be tested in our window. The years FDA described as dominated by quality problems come before the archive begins, and about half of FDA's listings give no usable cause. Research question 4 was revised as a result. |
@@ -68,7 +68,7 @@ used or redistributed in this project.
 ### Newly discovered issues
 
 - The archive starts in October 2019, so the outcome can only be built for 2020 to 2025.
-- New shortages are rare and fell sharply after 2023 (11 in 2024, 3 in 2025), which FDA's
+- New shortages are rare and fell sharply after 2023 (12 in 2024, 3 in 2025), which FDA's
   own reports confirm. This leaves about 160 onsets in all, too few in 2024 and 2025 to test a
   model on those years alone.
 - FDA's posting date is often years older than the listing, mostly because FDA rewrites

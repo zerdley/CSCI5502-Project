@@ -34,7 +34,7 @@ years for injectables versus 1.6 years for orals and 2.2 years for topicals [@as
 Two things follow. First, it validates our choice of ingredient by route as the unit of
 analysis. Second, ASPE's
 published survival medians give us an external benchmark for our reconstructed durations. Ours
-are closer together: a median of about 29 months for injectables against 26 for other routes
+are closer together: a median of about 28 months for injectables against 24 for other routes
 (see [Exploration](eda.ipynb)). ASPE counts package codes rather than drugs and covers a
 different window, so the two aren't directly comparable.
 
@@ -84,7 +84,7 @@ are backfilled rather than observed.
 FDA purges resolved shortages after roughly six months; in October 2026 the live file held 19
 resolved records out of 1,582, so onset counts taken from it are severely length-biased. We
 reconstruct 11,265 shortage episodes across 1,456 drug names from 124 archived captures, 2,048 of
-them with resolution dates, giving 161 drug-level shortage onsets from 2020 to 2025.
+them with resolution dates, giving 162 drug-level shortage onsets from 2020 to 2025.
 
 FDA's NSDE file retains product records after delisting, where the current NDC Directory drops
 them. Historical shortage records point at products that have since been delisted, so linking

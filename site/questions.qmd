@@ -12,8 +12,8 @@ published shortage counts differ by an order of magnitude depending on whether t
 molecules, package codes, or list entries.
 
 The outcome is a **shortage onset**: a drug going into a new shortage in a given year, after at
-least a year without one. Our reconstruction from archived FDA files finds 161 onsets from 2020
-to 2025, matching FDA's own counts of new drug shortages for the years it reports (see
+least a year without one. Our reconstruction from archived FDA files finds 162 onsets from 2020
+to 2025, closely matching FDA's own counts of new drug shortages for the years it reports (see
 [Pipeline and Quality Checks](data-pipeline.ipynb)).
 
 ---
@@ -90,8 +90,8 @@ shortages tend to have different causes and supply chains?
 drugs are more numerous and cheaper to make. A model that only works for one group is a
 different, and weaker, tool than one that generalizes across both.
 
-**Evidence.** Performance reported separately for injectable and oral drugs (92 and 52 of the
-161 onsets), using the same temporal validation as RQ1, and compared with a model trained on one
+**Evidence.** Performance reported separately for injectable and oral drugs (93 and 52 of the
+162 onsets), using the same temporal validation as RQ1, and compared with a model trained on one
 group and tested on the other.
 
 ---

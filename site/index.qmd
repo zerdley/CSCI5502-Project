@@ -67,11 +67,11 @@ before any shortage is declared. Existing public attempts at shortage prediction
 We reconstructed the shortage record from 124 Internet Archive captures of FDA's shortage file,
 spanning October 2019 to October 2026. This recovers 11,265 shortage episodes (one package's
 listing) across 1,456 drug names, 2,048 of them with resolution dates. Linked to drugs and
-deduplicated into new shortages, they give 161 shortage onsets from 2020 to 2025.
+deduplicated into new shortages, they give 162 shortage onsets from 2020 to 2025.
 
 {{< embed eda.ipynb#fig-onsets >}}
 
-@fig-onsets shows the result. Our yearly counts match the number of new drug shortages FDA
+@fig-onsets shows the result. Our yearly counts closely match the number of new drug shortages FDA
 reports to Congress for the years it covers [@fdacy2023; @fdacy2024; @fdacy2025], including
 the sharp fall after 2023, which is the strongest check that the reconstruction captures what FDA
 itself counts. Each report is published the year after the one it covers, so the 2023 count comes
